@@ -14,7 +14,7 @@
 
   const img = (w) => `<img src="${w.local}" alt="${w.name} 메인 화면" loading="lazy" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='${w.img}'}">`
   $("#workList").innerHTML =
-    `<article class="wk wk--intro"><div><p class="intro-lead">선물,<br>탐색,<br>브랜드 감도,<br>신뢰.</p><p>네 가지 질문에서 출발한<br>네 개의 화면입니다.<span class="h-only"><br>옆으로 넘겨 보세요 →</span></p></div></article>` +
+    `<article class="wk wk--intro"><div><p class="intro-lead">사용자,<br>흐름,<br>경험,<br>디테일.</p><p>네 가지 관점에서 고민하고<br>네 개의 화면으로 풀어냈습니다.<span class="h-only"><br>옆으로 넘겨 보세요 →</span></p></div></article>` +
     D.works.map((w, i) => `
     <article class="wk" id="w-${w.id}" style="--c:${w.color}">
       <a class="frame" href="project.html?p=${w.id}" data-cur="VIEW" aria-label="${w.name} 케이스 스터디 보기">
@@ -120,12 +120,16 @@
   const mm = gsap.matchMedia()
   mm.add("(min-width:761px) and (prefers-reduced-motion: no-preference)", () => {
     const hz = $("#hz"), track = $("#workList"); hz.classList.add("is-h")
+    // 가로 흐름의 첫 글자를 위 제목(WORKS)의 왼쪽 선에 맞춤 (넓은 화면에서 왼쪽으로 튀어나오지 않게)
+    const head = $("#works .room-head")
+    const align = () => { const l = head.getBoundingClientRect().left + parseFloat(getComputedStyle(head).paddingLeft); track.style.paddingLeft = Math.round(l) + "px" }
+    align(); ScrollTrigger.addEventListener("refreshInit", align)
     const dist = () => Math.max(0, track.scrollWidth - innerWidth)
     const tw = gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: hz, start: () => `top ${Math.max(70, (innerHeight - hz.offsetHeight) / 2)}`, end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true,
       onUpdate: (s) => { $("#hzBar").style.transform = `scaleX(${s.progress})` } } })
     // 각 작업 화면이 가운데로 올 때 이미지가 살짝 움직임 (패럴랙스)
     $$(".wk .frame__view img").forEach((im) => gsap.fromTo(im, { xPercent: -4 }, { xPercent: 4, ease: "none", scrollTrigger: { trigger: im.closest(".wk"), containerAnimation: tw, start: "left right", end: "right left", scrub: true } }))
-    return () => { hz.classList.remove("is-h"); gsap.set(track, { clearProps: "transform" }) }
+    return () => { ScrollTrigger.removeEventListener("refreshInit", align); track.style.paddingLeft = ""; hz.classList.remove("is-h"); gsap.set(track, { clearProps: "transform" }) }
   })
 
   // 05 과정: 선이 그려지며 단계에 불이 들어옴

@@ -251,7 +251,7 @@ window.CIM_DATA = {
     { id: 'marvel', local: 'images/marvel.jpg', name: 'Marvel Universe', no: '02', color: '#E62429', ink: '#FFFFFF', accent: '#C5FF00',
       sub: '방대한 세계관을 한눈에 찾아가는 영화 아카이브', type: 'Entertainment · Fan Archive', period: '2026', scope: '기획 · 디자인 · 퍼블리싱',
       stack: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'three.js'],
-      url: 'marvel-universe/index.html', img: 'images/marvel.jpg',
+      url: 'https://jinkieahm-creator.github.io/MB/', img: 'images/marvel.jpg',
       desc: '마블 시네마틱 유니버스를 하나의 아카이브로 정리한 비공식 팬 프로젝트. 영화 39편과 캐릭터 17명을 사가 · 페이즈 구조로 묶고, 검색 · 필터 · 정렬 · 즐겨찾기로 원하는 작품에 바로 닿도록 구성했습니다.',
       problem: '서른 편이 넘는 영화가 이어진 세계관에서, 처음 보는 사람이 어디서부터 볼지 막막해지는 순간을 줄이고 싶었습니다.',
       approach: '사가 · 페이즈라는 세계관의 구조를 화면 구조로 삼고, 검색 · 필터 · 정렬 · 즐겨찾기로 원하는 영화에 닿게 했습니다.',
